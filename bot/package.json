@@ -14,7 +14,6 @@
     "demo:start": "anvil --load-state ../anvil-state.json --fork-url https://testnet.battlechain.com:3051",
     "demo:serve": "RPC_URL=http://localhost:8545 npm run serve",
     "demo:attack": "RPC_URL=http://localhost:8545 tsx scripts/execute-attacks.ts",
-    "testnet:clear-stuck": "tsx scripts/testnet-clear-stuck.ts",
     "testnet:deploy": "bash scripts/testnet-deploy.sh",
     "testnet:register": "tsx scripts/testnet-register.ts",
     "testnet:activate": "tsx scripts/testnet-activate.ts",

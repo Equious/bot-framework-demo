@@ -5,7 +5,19 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 
 /// @title AddressBook
 /// @notice Multi-chain categorized registry for protocol addresses
-/// @dev Structure: Category ->Name -> Address
+/// @dev Structure: Category -> Name -> Address
+///
+/// Known BattleChain Testnet addresses (chain ID 627):
+///
+///   BATTLECHAIN
+///     AttackRegistry        0x9E62988ccA776ff6613Fa68D34c9AB5431Ce57e1
+///     AgreementFactory      0x0EbBEeB3aBeF51801a53Fdd1fb263Ac0f2E3Ed36
+///     SafeHarborRegistry    0xCb2A561395118895e2572A04C2D8AB8eCA8d7E5D
+///     BattleChainDeployer   0x8f57054CBa2021bEE15631067dd7B7E0B43F17Dc
+///     MockRegistryModerator 0x6C2DFbdF0714FC8CE065039911758b2821818745
+///
+///   TOKEN
+///     MockUSDC              0x33a2F3219E467BCcd7B05477918cf4295D84A1D3
 contract AddressBook is Ownable {
 
     event AddressRegistered(

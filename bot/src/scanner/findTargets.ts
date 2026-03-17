@@ -3,7 +3,7 @@ import { attackRegistryAbi } from "../abis/attackRegistry.js"
 import { config } from "../config.js"
 
 const EVENT_ABI = attackRegistryAbi.find(
-  (e): e is (typeof attackRegistryAbi)[0] & { type: "event" } =>
+  (e): e is Extract<(typeof attackRegistryAbi)[number], { type: "event" }> =>
     e.type === "event" && "name" in e && e.name === "AgreementStateChanged",
 )!
 
@@ -46,7 +46,7 @@ export async function findAttackableTargets(client: PublicClient): Promise<`0x${
   // Build map: agreement → latest state (last log wins)
   const latestState = new Map<string, number>()
   for (const log of logs) {
-    const args = log.args as { agreementAddress?: `0x${string}`; newState?: number }
+    const args = (log as unknown as { args: { agreementAddress?: `0x${string}`; newState?: number } }).args
     if (args.agreementAddress && args.newState !== undefined) {
       latestState.set(args.agreementAddress.toLowerCase(), Number(args.newState))
     }

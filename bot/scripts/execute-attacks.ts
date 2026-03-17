@@ -154,6 +154,7 @@ async function main() {
     `--private-key ${privateKey}`,
     "--broadcast",
     gasPrice ? `--gas-price ${gasPrice}` : "",
+    "--legacy",
     isLocal ? "" : "--skip-simulation",
   ].filter(Boolean).join(" ")
 

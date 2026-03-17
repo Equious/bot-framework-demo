@@ -39,9 +39,9 @@ timeout 90 forge script script/DeployAndRegister.s.sol \
   --private-key "$PRIVATE_KEY" \
   --broadcast \
   --gas-price "$GAS_PRICE" \
-  --gas-limit 15000000 \
+  --legacy \
   --skip-simulation \
-  2>&1 | tee /tmp/testnet-deploy-output.txt || true
+  2>&1 | tee /tmp/testnet-deploy-output.txt
 
 # Extract contract addresses
 BANK_ADDR=$(grep -oP 'BANK_ADDR:\s+\K0x[0-9a-fA-F]{40}' /tmp/testnet-deploy-output.txt | head -1)

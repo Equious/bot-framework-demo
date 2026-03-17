@@ -20,7 +20,7 @@ src/
   TokenHelper.sol         # Balance snapshots, transfers, approvals, WETH utils
   FlashLoanProvider.sol   # Flash loans (Aave V2/V3, Balancer, Uniswap V2/V3, Maker)
   Swapper.sol             # DEX swaps (Uniswap V2 + V3)
-  AddressBook.sol         # On-chain address registry by category
+  AddressBook.sol         # On-chain address registry by category (see known addresses below)
   interfaces/             # Interface definitions for DeFi protocols
 
 battlechain-files/        # BattleChain core contracts (Agreement, AttackRegistry, etc.)
@@ -161,7 +161,18 @@ DEX swap helpers for Uniswap V2 and V3:
 
 ### AddressBook
 
-On-chain registry for protocol addresses, organized by category (`TOKEN`, `POOL`, `ROUTER`, `LENDING`, `ORACLE`, etc.). Owner-gated registration with batch support.
+On-chain address registry organized by category (`TOKEN`, `POOL`, `ROUTER`, `LENDING`, `ORACLE`, `BATTLECHAIN`, etc.). Owner-gated registration with batch support. Known testnet addresses are documented in NatSpec at the top of the file.
+
+**BattleChain Testnet (chain ID 627):**
+
+| Category | Name | Address |
+|---|---|---|
+| BATTLECHAIN | AttackRegistry | `0x9E62988ccA776ff6613Fa68D34c9AB5431Ce57e1` |
+| BATTLECHAIN | AgreementFactory | `0x0EbBEeB3aBeF51801a53Fdd1fb263Ac0f2E3Ed36` |
+| BATTLECHAIN | SafeHarborRegistry | `0xCb2A561395118895e2572A04C2D8AB8eCA8d7E5D` |
+| BATTLECHAIN | BattleChainDeployer | `0x8f57054CBa2021bEE15631067dd7B7E0B43F17Dc` |
+| BATTLECHAIN | MockRegistryModerator | `0x6C2DFbdF0714FC8CE065039911758b2821818745` |
+| TOKEN | MockUSDC | `0x33a2F3219E467BCcd7B05477918cf4295D84A1D3` |
 
 ## Test Infrastructure
 
